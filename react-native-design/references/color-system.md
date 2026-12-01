@@ -14,6 +14,8 @@ node scripts/contrast.mjs "rgba(255,255,255,0.6)" "#1C1C1E"
 
 Colors with alpha are composited over the background before measuring, so the ratio is the one the user actually sees.
 
+Write a ratio only after you've computed it in this session. If you can't run code, mark the pair "not measured": an invented number is worse than none, because the user will trust it.
+
 | Element                                             | WCAG AA minimum | Target    |
 | --------------------------------------------------- | --------------- | --------- |
 | Body text (anything smaller than large text)        | 4.5:1           | 7:1 (AAA) |
