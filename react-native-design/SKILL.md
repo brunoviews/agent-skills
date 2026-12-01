@@ -29,6 +29,16 @@ node scripts/contrast.mjs "rgba(255,255,255,0.6)" "#1C1C1E"
 
 Paths are relative to this skill's folder.
 
+**Only report numbers you actually computed.**
+
+- Every contrast ratio you write must come from code you ran in this session, on that exact pair. If the script isn't available, compute it in a one-off snippet instead:
+  1. Blend the foreground's alpha over the background.
+  2. For each channel, `c = v / 255`, then linearize it: `c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4`.
+  3. Take `L = 0.2126 R + 0.7152 G + 0.0722 B`.
+  4. The ratio is `(L_lighter + 0.05) / (L_darker + 0.05)`.
+- If you can't run code at all, write the pair and mark it **"not measured"**. Never put a number on it: a ratio from memory or mental math is a guess, and the user will trust it.
+- Never say a tool ran when it didn't. "Verified with `scripts/contrast.mjs`" only appears after the command ran and you read its output.
+
 ---
 
 ## Step 1 — Read the project before designing
@@ -122,6 +132,7 @@ Each of these breaks rendering or accessibility. The full list, with fixes, is i
 - ❌ Tappable elements outside their parent's bounds — they get no touches on Android.
 - ❌ `fontWeight: 'bold'` with a custom font — load and set the exact weight file.
 - ❌ Contrast judged by eye — measure it with the script.
+- ❌ A contrast ratio you didn't compute, or saying a script ran when it didn't. Mark the pair "not measured" instead.
 - ❌ Hardcoded colors in components instead of tokens.
 - ❌ Destructive actions in easy-to-tap positions, or without confirmation.
 - ❌ More than two font families.
@@ -173,7 +184,8 @@ Generated code must:
 
 ### Checklist before delivering
 
-- [ ] Every text/surface pair measured with `scripts/contrast.mjs`, passing AA for its size
+- [ ] Every text/surface pair measured with `scripts/contrast.mjs` and passing AA for its size, or listed as "not measured"
+- [ ] Every ratio in your answer comes from a command you ran in this session
 - [ ] All colors come from tokens — no hex in components
 - [ ] Touch targets ≥ 44pt (iOS) / 48dp (Android)
 - [ ] Spacing on the base grid
